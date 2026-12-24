@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xenosoft — Pricing</title>
 
 <style>
@@ -17,6 +18,7 @@ body {
     color: #eeeeee;
     font-family: "Segoe UI", Arial, sans-serif;
     min-height: 100vh;
+    transition: background .4s;
 }
 
 header {
@@ -92,6 +94,7 @@ main {
     padding: 34px;
     box-shadow: 0 8px 25px rgba(0,0,0,.35);
     flex: 1;
+    transition: background .4s, border .4s, box-shadow .4s;
 }
 
 .card.featured {
@@ -207,6 +210,171 @@ footer {
     margin-top: 80px;
 }
 
+/* Seasonal decoration */
+
+.season-icon {
+    width: 82px;
+    height: 82px;
+    display: block;
+    margin: 0 auto 22px;
+}
+
+.season-label {
+    display: none;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.featured .price del {
+    font-size: 19px;
+    color: #999;
+    margin-right: 9px;
+}
+
+/* CHRISTMAS */
+
+.card.christmas {
+    background: linear-gradient(145deg, #244b36, #183526);
+    border-top: 4px solid #e7c878;
+    box-shadow: 0 10px 35px rgba(30,100,55,.25);
+}
+
+.christmas .season-label {
+    display: block;
+    color: #f2d995;
+}
+
+.christmas .price {
+    color: #ffe5a3;
+}
+
+.christmas .price small {
+    color: #e9d7a7;
+}
+
+.christmas li {
+    border-color: #496b53;
+}
+
+.christmas li::before {
+    color: #f0d68e;
+}
+
+.christmas .action-button {
+    background: #e7c878;
+    color: #263b2b;
+}
+
+.christmas .action-button:hover {
+    background: #fff0bd;
+}
+
+/* NEW YEAR */
+
+.card.revellion {
+    background: linear-gradient(145deg, #292347, #17172e);
+    border-top: 4px solid #e7bd5e;
+    box-shadow: 0 10px 35px rgba(113,82,190,.2);
+}
+
+.revellion .season-label {
+    display: block;
+    color: #e9c978;
+}
+
+.revellion .price {
+    color: #f4d88c;
+}
+
+.revellion li {
+    border-color: #494365;
+}
+
+.revellion li::before {
+    color: #e9c978;
+}
+
+.revellion .action-button {
+    background: #e7bd5e;
+    color: #27203d;
+}
+
+.revellion .action-button:hover {
+    background: #ffe5a0;
+}
+
+/* BACK TO SCHOOL */
+
+.card.back-to-school {
+    background: linear-gradient(145deg, #28445e, #1c2d43);
+    border-top: 4px solid #8fc8e9;
+    box-shadow: 0 10px 35px rgba(60,120,180,.2);
+}
+
+.back-to-school .season-label {
+    display: block;
+    color: #a9d9f5;
+}
+
+.back-to-school .price {
+    color: #bce6ff;
+}
+
+.back-to-school li {
+    border-color: #425a70;
+}
+
+.back-to-school li::before {
+    color: #a9d9f5;
+}
+
+.back-to-school .action-button {
+    background: #a9d9f5;
+    color: #20364c;
+}
+
+.back-to-school .action-button:hover {
+    background: #e1f4ff;
+}
+
+/* VALENTINE'S DAY */
+
+.card.valentine-day {
+    background: linear-gradient(145deg, #622b48, #351c35);
+    border-top: 4px solid #ff9fcb;
+    box-shadow: 0 10px 35px rgba(220,80,145,.2);
+}
+
+.valentine-day .season-label {
+    display: block;
+    color: #ffafd2;
+}
+
+.valentine-day .price {
+    color: #ffc4df;
+}
+
+.valentine-day li {
+    border-color: #75445f;
+}
+
+.valentine-day li::before {
+    color: #ffafd2;
+}
+
+.valentine-day .action-button {
+    background: #ffafd2;
+    color: #54223e;
+}
+
+.valentine-day .action-button:hover {
+    background: #ffe0ed;
+}
+
 @media (max-width: 750px) {
     header {
         padding: 0 20px;
@@ -247,10 +415,14 @@ footer {
 
     <section class="plans">
 
-        <article class="card featured">
+        <article class="card featured" id="subscription">
+            <div id="season-decoration"></div>
+
+            <div class="season-label" id="season-label"></div>
+
             <h1>UserPacn 2019</h1>
 
-            <div class="price">
+            <div class="price" id="subscription-price">
                 US$20<small>/mo</small>
             </div>
 
@@ -303,6 +475,167 @@ footer {
 <footer>
     © 2019 Xenosoft Corporation. All rights reserved.
 </footer>
+
+<script>
+const subscription = document.getElementById("subscription");
+const price = document.getElementById("subscription-price");
+const decoration = document.getElementById("season-decoration");
+const label = document.getElementById("season-label");
+
+const themes = {
+    christmas: {
+        label: "Christmas Special",
+        price: 'US$9<small>/mo for 4 months</small>',
+        svg: `
+        <svg class="season-icon" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 36L50 13L80 36V83H20V36Z"
+                  fill="#D8B65F" stroke="#F5DDA0" stroke-width="3"/>
+            <path d="M42 14V83M58 14V83M20 50H80"
+                  stroke="#F5E4B3" stroke-width="7"/>
+            <path d="M20 36L50 13L80 36"
+                  stroke="#FFF0C1" stroke-width="3"/>
+            <path d="M42 18C42 4 58 4 58 18"
+                  stroke="#FFF0C1" stroke-width="4"/>
+            <path d="M50 42C38 32 31 45 50 55C69 45 62 32 50 42Z"
+                  fill="#B83C45"/>
+        </svg>`
+    },
+
+    revellion: {
+        label: "New Year's Celebration",
+        price: '<del>US$20</del> US$12<small>/mo</small>',
+        svg: `
+        <svg class="season-icon" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 12V30M16 21H34M19 15L31 27M31 15L19 27"
+                  stroke="#F4D477" stroke-width="3" stroke-linecap="round"/>
+            <path d="M73 10V27M64 18H82M67 12L79 24M79 12L67 24"
+                  stroke="#DDA8FF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M49 7V22M41 15H57"
+                  stroke="#FFF0A5" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 51H43L40 76Q30 89 20 76L17 51Z"
+                  fill="#A8D9E9" fill-opacity=".4"
+                  stroke="#A8D9E9" stroke-width="3"/>
+            <path d="M30 51V36M22 36H38"
+                  stroke="#A8D9E9" stroke-width="3" stroke-linecap="round"/>
+            <path d="M57 50H83L80 76Q70 89 60 76L57 50Z"
+                  fill="#E9C36C" fill-opacity=".4"
+                  stroke="#E9C36C" stroke-width="3"/>
+            <path d="M70 50V36M62 36H78"
+                  stroke="#E9C36C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 63H39M62 63H79"
+                  stroke="#FFF" stroke-width="3"/>
+        </svg>`
+    },
+
+    "back-to-school": {
+        label: "Back to School",
+        price: '<del>US$20</del> US$17<small>/mo</small>',
+        svg: `
+        <svg class="season-icon" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 29Q28 13 50 13Q72 13 72 29"
+                  stroke="#A9D9F5" stroke-width="5"/>
+            <rect x="18" y="27" width="64" height="62"
+                  rx="13" fill="#4C91C5"
+                  stroke="#B8E5FF" stroke-width="3"/>
+            <path d="M30 46H70V76H30V46Z"
+                  fill="#315E8C" stroke="#B8E5FF" stroke-width="3"/>
+            <path d="M18 44H11V74H18M82 44H89V74H82"
+                  stroke="#B8E5FF" stroke-width="4"/>
+            <path d="M42 46V38H58V46"
+                  stroke="#B8E5FF" stroke-width="3"/>
+            <path d="M43 61H57M50 54V68"
+                  stroke="#E7F5FF" stroke-width="3"
+                  stroke-linecap="round"/>
+        </svg>`
+    },
+
+    "valentine-day": {
+        label: "Valentine's Day",
+        price: 'US$20<small>/mo</small>',
+        svg: `
+        <svg class="season-icon" viewBox="0 0 100 100" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 82C40 73 13 54 13 33
+                     C13 10 41 9 50 29
+                     C59 9 87 10 87 33
+                     C87 54 60 73 50 82Z"
+                  fill="#F28BB9" stroke="#FFD1E5" stroke-width="3"/>
+            <path d="M50 65C44 59 30 49 30 38
+                     C30 27 43 26 50 39
+                     C57 26 70 27 70 38
+                     C70 49 56 59 50 65Z"
+                  fill="#FFDAE9"/>
+            <path d="M15 12L18 19L25 22L18 25L15 32L12 25L5 22L12 19Z"
+                  fill="#FFD1E5"/>
+            <path d="M82 66L85 73L92 76L85 79L82 86L79 79L72 76L79 73Z"
+                  fill="#FFD1E5"/>
+        </svg>`
+    }
+};
+
+function getSeason(date) {
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    // Christmas: December 18–26
+    if (month === 12 && day >= 18 && day <= 26) {
+        return "christmas";
+    }
+
+    // New Year: December 27–31 and January 1–3
+    if ((month === 12 && day >= 27) ||
+        (month === 1 && day <= 3)) {
+        return "revellion";
+    }
+
+    // Back to School: February 1–8
+    if (month === 2 && day >= 1 && day <= 8) {
+        return "back-to-school";
+    }
+
+    // Valentine's Day: February 10–14
+    if (month === 2 && day >= 10 && day <= 14) {
+        return "valentine-day";
+    }
+
+    return null;
+}
+
+function updateSeason() {
+    const currentDate = new Date();
+    const season = getSeason(currentDate);
+
+    // Reset to normal
+    subscription.classList.remove(
+        "christmas",
+        "revellion",
+        "back-to-school",
+        "valentine-day"
+    );
+
+    decoration.innerHTML = "";
+    label.textContent = "";
+    price.innerHTML = 'US$20<small>/mo</small>';
+
+    if (!season) return;
+
+    const theme = themes[season];
+
+    subscription.classList.add(season);
+    decoration.innerHTML = theme.svg;
+    label.textContent = theme.label;
+    price.innerHTML = theme.price;
+}
+
+// Apply theme immediately
+updateSeason();
+
+// Check again periodically in case the page stays open
+setInterval(updateSeason, 60000);
+</script>
 
 </body>
 </html>
